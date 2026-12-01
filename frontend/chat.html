@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Support Chat — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell dark-page">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+      <div class="topbar-right">
+        <nav class="dash-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessments</a>
+        <a href="chat.html" class="active">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main narrow">
+      <h1>AI Support Chat</h1>
+      <p class="dash-sub">A space to talk through what's on your mind. This isn't a replacement for professional help.</p>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-empty" id="chatEmpty">Say hello to get started 👋</div>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Type how you're feeling…" autocomplete="off" maxlength="2000" />
+        <button type="submit" class="btn-primary" id="chatSendBtn" style="width: auto; padding: 13px 24px;">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

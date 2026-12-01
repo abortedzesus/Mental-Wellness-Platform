@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Analytics — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+      <div class="topbar-right">
+        <nav class="dash-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html" class="active">Analytics</a>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <h1>Progress Analytics</h1>
+      <p class="dash-sub">Your wellness journey at a glance.</p>
+
+      <!-- Quick mood check-in -->
+      <div class="quiz-card" style="margin-bottom: 32px;">
+        <span class="eyebrow" style="display:block; margin-bottom:8px;">Quick check-in</span>
+        <h2 style="margin-bottom:16px;">How are you feeling right now?</h2>
+        <div class="mood-options" id="quickMoodOptions">
+          <button type="button" class="mood-chip" data-mood="happy">😊 Happy</button>
+          <button type="button" class="mood-chip" data-mood="neutral">🙂 Neutral</button>
+          <button type="button" class="mood-chip" data-mood="low">😔 Low</button>
+          <button type="button" class="mood-chip" data-mood="stressed">😰 Stressed</button>
+        </div>
+      </div>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Assessment scores over time</h3>
+          <canvas id="scoreTrendChart" height="220"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Mood distribution (last 30 days)</h3>
+          <canvas id="moodChart" height="220"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

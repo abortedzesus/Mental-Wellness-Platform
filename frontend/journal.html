@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+      <div class="topbar-right">
+        <nav class="dash-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html" class="active">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main narrow">
+      <h1>Journal</h1>
+      <p class="dash-sub">Reflect on your day with a guided prompt.</p>
+
+      <div class="quiz-card">
+        <span class="eyebrow" style="display:block; margin-bottom:8px;">Today's prompt</span>
+        <h2 id="promptText">Loading a prompt…</h2>
+
+        <textarea id="entryContent" class="journal-textarea" placeholder="Write freely here…" rows="6"></textarea>
+
+        <div class="mood-picker">
+          <span class="mood-label">How are you feeling as you write this?</span>
+          <div class="mood-options" id="moodOptions">
+            <button type="button" class="mood-chip" data-mood="happy">😊 Happy</button>
+            <button type="button" class="mood-chip" data-mood="neutral">🙂 Neutral</button>
+            <button type="button" class="mood-chip" data-mood="low">😔 Low</button>
+            <button type="button" class="mood-chip" data-mood="stressed">😰 Stressed</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="saveEntryBtn">Save entry</button>
+      </div>
+
+      <h2 class="section-heading">Your patterns</h2>
+      <div class="insight-card" id="insightCard">Loading insights…</div>
+
+      <h2 class="section-heading">Past entries</h2>
+      <div id="entriesEmpty" class="empty-state" style="display:none;">No journal entries yet — write your first one above.</div>
+      <div id="entriesList" class="entries-list"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

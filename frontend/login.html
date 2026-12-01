@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Mindful (Mental Wellness Platform)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-brand">
+      <div class="breathing-circle"></div>
+      <h1>A quiet space to check in with yourself.</h1>
+      <p>Track your mood, talk things through, and reach a counselor when you need one — all in one place.</p>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <span class="eyebrow">Welcome back</span>
+        <h2>Log in</h2>
+        <p>Continue your wellness journey.</p>
+
+        <div class="alert-banner" id="alertBanner"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+          New here? <a href="register.html">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

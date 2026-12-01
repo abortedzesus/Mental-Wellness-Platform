@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Assessment — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+
+      <div class="topbar-right">
+        <nav class="dash-nav" id="dashNav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html" class="active">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="profileItem">👤 View profile</button>
+          <button class="dropdown-item" id="settingsItem">⚙️ Settings</button>
+          <button class="dropdown-item danger" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <h1>Self-Assessment</h1>
+      <p class="dash-sub">Check in on how you've been feeling. Takes about a minute each.</p>
+
+      <div class="module-grid" id="assessmentGrid">
+        <!-- populated by assessment.js -->
+      </div>
+
+      <h2 class="section-heading">Your history</h2>
+      <div id="historyEmpty" class="empty-state" style="display: none;">
+        No assessments taken yet. Start with one above.
+      </div>
+      <table class="history-table" id="historyTable" style="display: none;">
+        <thead>
+          <tr>
+            <th>Assessment</th>
+            <th>Score</th>
+            <th>Result</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/assessment.js"></script>
+</body>
+</html>

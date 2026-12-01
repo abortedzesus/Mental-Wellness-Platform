@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counseling — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+      <div class="topbar-right">
+        <nav class="dash-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html" class="active">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <h1>Counseling</h1>
+      <p class="dash-sub">Book time with a professional counselor.</p>
+
+      <div class="counselor-grid" id="counselorGrid"></div>
+
+      <h2 class="section-heading">Your appointments</h2>
+      <div id="apptEmpty" class="empty-state" style="display:none;">No appointments booked yet.</div>
+      <table class="history-table" id="apptTable" style="display:none;">
+        <thead>
+          <tr><th>Counselor</th><th>Specialization</th><th>When</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="apptBody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <h2 id="modalCounselorName">Book appointment</h2>
+      <p class="dash-sub" id="modalCounselorSpec"></p>
+      <div class="field">
+        <label for="apptDateTime">Choose a date and time</label>
+        <input type="datetime-local" id="apptDateTime" />
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-secondary" id="modalCancelBtn">Cancel</button>
+        <button class="btn-primary" id="modalConfirmBtn">Confirm booking</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/counseling.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take Assessment — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+      <div class="topbar-right">
+        <nav class="dash-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html" class="active">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main narrow">
+      <a href="assessment.html" class="back-link">← Back to assessments</a>
+
+      <!-- Question flow -->
+      <div id="quizSection">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="progressBar"></div>
+        </div>
+        <p class="quiz-step" id="quizStep">Question 1 of 5</p>
+
+        <div class="quiz-card">
+          <h2 id="questionText">Loading question…</h2>
+          <div class="quiz-options" id="quizOptions"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-secondary" id="backBtn" disabled>Back</button>
+          <button class="btn-primary quiz-next" id="nextBtn" disabled>Next</button>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="resultSection" style="display: none;">
+        <div class="result-card">
+          <span class="status-pill" id="resultLabel">—</span>
+          <h1 id="resultTitle">Your result</h1>
+          <p class="result-score" id="resultScore">Score: —</p>
+          <p id="resultSuggestion">—</p>
+          <div class="quiz-nav">
+            <a href="assessment.html" class="btn-primary" style="text-decoration:none; text-align:center;">Back to assessments</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/assessment-take.js"></script>
+</body>
+</html>

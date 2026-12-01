@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Mindful Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <a href="dashboard.html" class="brand-logo"><img src="assets/logo.svg" alt="Mindful logo" /></a>
+
+      <div class="topbar-right">
+        <nav class="dash-nav" id="dashNav">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="assessment.html">Assessments</a>
+        <a href="chat.html">AI Chat</a>
+        <a href="journal.html">Journal</a>
+        <a href="counseling.html">Counseling</a>
+        <a href="analytics.html">Analytics</a>
+      </nav>
+
+      <div class="user-menu" id="userMenu">
+        <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false" title="Account menu"></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-name" id="dropdownName">—</div>
+            <div class="dropdown-email" id="dropdownEmail">—</div>
+          </div>
+          <button class="dropdown-item" id="profileItem">👤 View profile</button>
+          <button class="dropdown-item" id="settingsItem">⚙️ Settings</button>
+          <button class="dropdown-item danger" id="logoutBtn">🚪 Log out</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <h1 id="welcomeHeading">Welcome back</h1>
+      <p class="dash-sub">Here's your wellness space. Pick up where you left off.</p>
+
+      <div class="module-grid">
+        <a class="module-card" href="assessment.html" style="text-decoration:none; display:block;">
+          <div class="icon-dot">📝</div>
+          <h3>Self-Assessment</h3>
+          <p>Check in on your stress, anxiety, and mood.</p>
+          <span class="status-pill">Start check-in</span>
+        </a>
+
+        <a class="module-card" href="chat.html" style="text-decoration:none; display:block;">
+          <div class="icon-dot">💬</div>
+          <h3>AI Support Chat</h3>
+          <p>Talk through what's on your mind, any time.</p>
+          <span class="status-pill">Start chatting</span>
+        </a>
+
+        <a class="module-card" href="journal.html" style="text-decoration:none; display:block;">
+          <div class="icon-dot">📔</div>
+          <h3>Journal</h3>
+          <p>Reflect with a guided daily prompt.</p>
+          <span class="status-pill">Write today's entry</span>
+        </a>
+
+        <a class="module-card" href="counseling.html" style="text-decoration:none; display:block;">
+          <div class="icon-dot">📅</div>
+          <h3>Counseling</h3>
+          <p>Book time with a professional counselor.</p>
+          <span class="status-pill">Browse counselors</span>
+        </a>
+
+        <a class="module-card" href="analytics.html" style="text-decoration:none; display:block;">
+          <div class="icon-dot">📊</div>
+          <h3>Progress Analytics</h3>
+          <p>See your mood and stress trends over time.</p>
+          <span class="status-pill">View progress</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
